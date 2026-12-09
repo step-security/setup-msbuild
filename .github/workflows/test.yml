@@ -2,18 +2,24 @@ name: "build-test-dev"
 on:
   pull_request:
     paths-ignore:
-      - '*.md'
+      - "*.md"
   push:
     branches:
       - main
     paths-ignore:
-      - '*.md'
+      - "*.md"
   workflow_dispatch:
 
 
 jobs:
   build:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - windows-latest
+          - windows-2025-vs2026
+    runs-on: ${{ matrix.runner }}
     steps:
     - name: Harden the runner (Audit all outbound calls)
       uses: step-security/harden-runner@5ef0c079ce82195b2a36a210272d6b661572d83e # v2.14.2
@@ -22,29 +28,34 @@ jobs:
 
     - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-    - name: Setup MSBuild (vswhere-path)
-      id: setup_msbuild_explicit
-      uses: ./
-      with:
-        vswhere-path: C:\ProgramData\chocolatey\bin
+      - name: Setup MSBuild (fallback)
+        id: setup_msbuild_fallback
+        uses: ./
+        env:
+          PATH: ""
 
-    - name: Setup MSBuild (PATH)
-      id: setup_msbuild_path
-      uses: ./
+      - name: Setup MSBuild (x64)
+        if: runner.arch == 'X64'
+        id: setup_msbuild_path_x64
+        uses: ./
+        with:
+          vs-prerelease: true
+          msbuild-architecture: "x64"
 
-    - name: Setup MSBuild (fallback)
-      id: setup_msbuild_fallback
-      uses: ./
-      env:
-        PATH: ''
+      - name: Setup MSBuild (arm64)
+        if: runner.arch == 'ARM64'
+        id: setup_msbuild_path_arm64
+        uses: ./
+        with:
+          vs-prerelease: true
+          msbuild-architecture: "arm64"
 
-    - name: Setup MSBuild (x64)
-      if: always()
-      id: setup_msbuild_path_x64
-      uses: ./
-      with:
-        vs-prerelease: true
-        msbuild-architecture: 'x64'
+      - name: Write MSBuild summary
+        if: always()
+        shell: pwsh
+        run: |
+          @"
+          ## MSBuild setup summary
 
     - name: echo msbuild path
       run: |
@@ -77,5 +88,5 @@ jobs:
       run: |
         echo "ARM64 PATH: ${{ steps.setup_msbuild_path_arm.outputs.msbuildPath }}"
 
-    - name: echo MSBuild
-      run: msbuild -version
+      - name: echo MSBuild
+        run: msbuild -version
