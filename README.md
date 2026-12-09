@@ -1,6 +1,6 @@
 [![StepSecurity Maintained Action](https://raw.githubusercontent.com/step-security/maintained-actions-assets/main/assets/maintained-action-banner.png)](https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions)
 
-# microsoft/setup-msbuild
+# step-security/setup-msbuild
 
 This action will help discover where the `MSBuild` tool is and automatically add it to the `PATH` environment variables for you so future steps in your Actions workflow can just initiate `msbuild` commands without knowing the full path.
 
@@ -11,7 +11,7 @@ This action will help discover where the `MSBuild` tool is and automatically add
 
 ```yml
 - name: Add msbuild to PATH
-  uses: step-security/setup-msbuild@v2
+  uses: step-security/setup-msbuild@v3
 
 - name: Build app for release
   run: msbuild src\YourProjectFile.csproj -t:rebuild -verbosity:diag -property:Configuration=Release
@@ -31,7 +31,7 @@ You may have a situation where your Actions runner has multiple versions of Visu
 
 ```yml
 - name: Add msbuild to PATH
-  uses: step-security/setup-msbuild@v2
+  uses: step-security/setup-msbuild@v3
   with:
     vs-version: '[16.4,16.5)'
 ```
@@ -44,7 +44,7 @@ If you need your Actions runner to target a pre-release version of Visual Studio
 
 ```yml
 - name: Add msbuild to PATH
-  uses: step-security/setup-msbuild@v2
+  uses: step-security/setup-msbuild@v3
   with:
     vs-prerelease: true
 ```
@@ -55,7 +55,7 @@ By default the action will use the x86 architecture for MSBuild, but it is possi
 
 ```yml
 - name: Add msbuild to PATH
-  uses: step-security/setup-msbuild@v2
+  uses: step-security/setup-msbuild@v3
   with:
     msbuild-architecture: x64
 ```
@@ -66,7 +66,7 @@ This makes use of the vswhere tool which is a tool delivered by Microsoft to hel
 
 ```yml
 - name: Add msbuild to PATH
-  uses: step-security/setup-msbuild@v2
+  uses: step-security/setup-msbuild@v3
   with:
     vswhere-path: 'C:\path\to\your\tools\'
 ```
