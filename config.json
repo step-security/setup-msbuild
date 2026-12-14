@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "microsoft/setup-msbuild",
-    "synced_tag": "v2",
-    "synced_commit": "6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce",
+    "synced_tag": "v3",
+    "synced_commit": "30375c66a4eea26614e0d39710365f22f8b0af57",
     "archived": false
   },
   "build": {
